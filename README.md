@@ -67,7 +67,7 @@ In a Roblox project the module is in `roblox_packages`, at the place your sync t
 ### npm (roblox-ts)
 
 ```sh
-npm install @yuna0x0/dollcode-luau
+pnpm add @yuna0x0/dollcode-luau
 ```
 
 The package ships type declarations for roblox-ts. roblox-ts reads packages from the `@rbxts` scope by default, so another scope has to be added in two places:
@@ -197,15 +197,16 @@ wally publish
 
 ### npm
 
-Releases are published by the `Publish Package to npmjs` workflow (`.github/workflows/npm-publish.yml`) through npm trusted publishing, so no npm token is stored in the repository. The workflow runs the checks from `ci.yml`, then publishes from the `release` environment, which only accepts `v*` tags.
+Releases go through the `Publish Package to npmjs` workflow (`.github/workflows/npm-publish.yml`) and npm trusted publishing, so no npm token is stored in the repository. The workflow runs the checks from `ci.yml`, then stages the version on npm from the `release` environment, which only accepts `v*` tags. A staged version is not available on the registry until a maintainer approves it with two-factor authentication.
 
 1. Create and push a tag for the version, for example `v0.1.0`.
 2. Run the workflow from that tag, on the Actions page or with `gh workflow run npm-publish.yml --ref v0.1.0`.
+3. Approve the staged version, on npmjs.com under Staged Packages or with `pnpm stage approve`.
 
-npm only accepts a trusted publisher for a package that already exists, so the first version is published by hand with `pnpm publish`. After that, register the workflow once:
+The workflow is registered on npm as a trusted publisher of the package that is allowed to stage only:
 
 ```sh
-npm trust github @yuna0x0/dollcode-luau --repo yuna0x0/dollcode-luau --file npm-publish.yml --env release --allow-publish
+npm trust github @yuna0x0/dollcode-luau --repo yuna0x0/dollcode-luau --file npm-publish.yml --env release --allow-stage-publish
 ```
 
 Publishing with provenance requires the repository to be public.

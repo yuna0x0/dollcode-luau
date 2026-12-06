@@ -1,7 +1,7 @@
 [package]
 name = "yuna0x0/dollcode"
 description = "Encode and decode dollcode, a base-3 notation for numbers and text written with the glyphs ▖ ▘ ▌"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT"
 authors = ["yuna0x0 <yuna@yuna0x0.com>"]
 homepage = "https://github.com/yuna0x0/dollcode-luau"

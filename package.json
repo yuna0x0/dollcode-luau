@@ -1,6 +1,6 @@
 {
 	"name": "@yuna0x0/dollcode-luau",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Encode and decode dollcode, a base-3 notation for numbers and text written with the glyphs ▖ ▘ ▌",
 	"main": "src/init.luau",
 	"types": "index.d.ts",

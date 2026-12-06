@@ -37,5 +37,6 @@ jobs:
           package-manager-cache: false
 
       # Authentication uses npm trusted publishing (OIDC), so no token is set.
-      - name: Publish npm package
-        run: pnpm publish --provenance --access public
+      # The version is staged, not released: a maintainer approves it on npm.
+      - name: Stage npm package
+        run: pnpm stage publish --provenance --access public
