@@ -67,7 +67,7 @@ In a Roblox project the module is in `roblox_packages`, at the place your sync t
 ### npm (roblox-ts)
 
 ```sh
-npm install @yuna0x0/dollcode
+npm install @yuna0x0/dollcode-luau
 ```
 
 The package ships type declarations for roblox-ts. roblox-ts reads packages from the `@rbxts` scope by default, so another scope has to be added in two places:
@@ -76,7 +76,7 @@ The package ships type declarations for roblox-ts. roblox-ts reads packages from
 - in the Rojo project file, add `"@yuna0x0": { "$path": "node_modules/@yuna0x0" }` next to the `@rbxts` entry under `node_modules`.
 
 ```ts
-import dollcode from "@yuna0x0/dollcode";
+import dollcode from "@yuna0x0/dollcode-luau";
 
 const [text, invalid] = dollcode.decode(dollcode.encode("Hi"));
 ```
@@ -191,7 +191,7 @@ The version number is repeated in `wally.toml`, `pesde.toml` and `package.json`.
 
 ```sh
 wally publish
-npm publish
+pnpm publish
 pesde publish
 ```
 
