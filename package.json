@@ -1,0 +1,33 @@
+{
+	"name": "@yuna0x0/dollcode",
+	"version": "0.1.0",
+	"description": "Encode and decode dollcode, a base-3 notation for numbers and text written with the glyphs ▖ ▘ ▌",
+	"main": "src/init.luau",
+	"types": "index.d.ts",
+	"files": [
+		"src",
+		"index.d.ts"
+	],
+	"keywords": [
+		"dollcode",
+		"luau",
+		"roblox",
+		"roblox-ts",
+		"lune",
+		"base3",
+		"encoding"
+	],
+	"author": "yuna0x0 <yuna@yuna0x0.com>",
+	"license": "MIT",
+	"homepage": "https://github.com/yuna0x0/dollcode-luau#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/yuna0x0/dollcode-luau.git"
+	},
+	"bugs": {
+		"url": "https://github.com/yuna0x0/dollcode-luau/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

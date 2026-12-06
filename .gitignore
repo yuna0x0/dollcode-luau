@@ -1,0 +1,18 @@
+# Rojo build output
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+sourcemap.json
+
+# Package manager output
+/Packages/
+/ServerPackages/
+/DevPackages/
+/*_packages/
+/node_modules/
+pesde.lock
+wally.lock
+*.tgz
+*.tar.gz

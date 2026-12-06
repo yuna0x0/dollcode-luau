@@ -1,0 +1,23 @@
+name = "yuna0x0/dollcode"
+version = "0.1.0"
+description = "Encode and decode dollcode, a base-3 notation for numbers and text written with the glyphs ▖ ▘ ▌"
+license = "MIT"
+authors = ["yuna0x0 <yuna@yuna0x0.com>"]
+repository = "https://github.com/yuna0x0/dollcode-luau"
+includes = ["pesde.toml", "README.md", "LICENSE", "src/**/*.luau"]
+
+# pesde publishes one target at a time. The package is published twice under
+# the same version: once with this target, which serves the luau and lune
+# environments, and once with the roblox target below, which serves roblox and
+# roblox_server. See "Publishing" in README.md.
+[target]
+environment = "luau"
+lib = "src/init.luau"
+
+# [target]
+# environment = "roblox"
+# lib = "src/init.luau"
+# build_files = ["src"]
+
+[indices]
+default = "https://github.com/pesde-pkg/index"

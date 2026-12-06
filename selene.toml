@@ -1,0 +1,6 @@
+std = "luau"
+exclude = ["tests/roblox.server.luau"]
+
+[lints]
+# selene's "luau" standard library reports Luau escapes such as \u{200D}.
+bad_string_escape = "allow"

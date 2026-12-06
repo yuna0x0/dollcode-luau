@@ -1,0 +1,19 @@
+{
+	"name": "dollcode-tests",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"dollcode": {
+				"$path": "src"
+			}
+		},
+		"ServerScriptService": {
+			"dollcodeTests": {
+				"$path": "tests/roblox.server.luau",
+				"spec": {
+					"$path": "tests/spec.luau"
+				}
+			}
+		}
+	}
+}

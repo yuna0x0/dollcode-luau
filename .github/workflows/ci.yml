@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        uses: CompeyDev/setup-rokit@v0.2.1
+
+      - name: Check formatting
+        run: stylua --check src tests
+
+      - name: Lint
+        run: selene src tests
+
+      - name: Type check
+        run: luau-lsp analyze --platform standard --ignore "tests/roblox.server.luau" src tests
+
+      - name: Test with Lune
+        run: lune run tests/run
+
+      - name: Test with the Luau CLI
+        run: luau tests/run.luau
+
+      - name: Build with Rojo
+        run: |
+          rojo build default.project.json --output dollcode.rbxm
+          rojo build test.project.json --output test.rbxl
