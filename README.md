@@ -189,9 +189,30 @@ rojo build test.project.json --output test.rbxl
 
 The version number is repeated in `wally.toml`, `pesde.toml` and `package.json`. Change all three before publishing.
 
+### Wally
+
 ```sh
 wally publish
-pnpm publish
+```
+
+### npm
+
+Releases are published by the `Publish Package to npmjs` workflow (`.github/workflows/npm-publish.yml`) through npm trusted publishing, so no npm token is stored in the repository. The workflow runs the checks from `ci.yml`, then publishes from the `release` environment, which only accepts `v*` tags.
+
+1. Create and push a tag for the version, for example `v0.1.0`.
+2. Run the workflow from that tag, on the Actions page or with `gh workflow run npm-publish.yml --ref v0.1.0`.
+
+npm only accepts a trusted publisher for a package that already exists, so the first version is published by hand with `pnpm publish`. After that, register the workflow once:
+
+```sh
+npm trust github @yuna0x0/dollcode-luau --repo yuna0x0/dollcode-luau --file npm-publish.yml --env release --allow-publish
+```
+
+Publishing with provenance requires the repository to be public.
+
+### pesde
+
+```sh
 pesde publish
 ```
 
