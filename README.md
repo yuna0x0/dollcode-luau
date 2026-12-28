@@ -40,7 +40,7 @@ Add the package to `wally.toml` and run `wally install`:
 
 ```toml
 [dependencies]
-dollcode = "yuna0x0/dollcode@0.1.0"
+dollcode = "yuna0x0/dollcode@0.1.1"
 ```
 
 ```lua
@@ -66,20 +66,28 @@ In a Roblox project the module is in `roblox_packages`, at the place your sync t
 
 ### npm (roblox-ts)
 
+Use `@rbxts/dollcode` starting with `0.1.2`. If npm has no matching release yet, keep using the [0.1.1 installation instructions](https://github.com/yuna0x0/dollcode-luau/blob/v0.1.1/README.md#npm-roblox-ts). The version range below excludes npm's `0.0.0-stage` placeholder.
+
 ```sh
-pnpm add @yuna0x0/dollcode-luau
+pnpm add '@rbxts/dollcode@^0.1.2'
 ```
 
-The package ships type declarations for roblox-ts. roblox-ts reads packages from the `@rbxts` scope by default, so another scope has to be added in two places:
-
-- in `tsconfig.json`, add `"node_modules/@yuna0x0"` to `compilerOptions.typeRoots`;
-- in the Rojo project file, add `"@yuna0x0": { "$path": "node_modules/@yuna0x0" }` next to the `@rbxts` entry under `node_modules`.
+The package includes type declarations and uses the standard roblox-ts `@rbxts` mappings in TypeScript and Rojo.
 
 ```ts
-import dollcode from "@yuna0x0/dollcode-luau";
+import dollcode from "@rbxts/dollcode";
 
 const [text, invalid] = dollcode.decode(dollcode.encode("Hi"));
 ```
+
+#### Migrating from `@yuna0x0/dollcode-luau`
+
+1. Install `@rbxts/dollcode` as shown above. Replace `@yuna0x0/dollcode-luau` in imports and re-exports with `@rbxts/dollcode`. The functions and types are unchanged.
+2. Run `pnpm remove @yuna0x0/dollcode-luau`. If another dependency still uses the old package, check `pnpm why @yuna0x0/dollcode-luau` and update that dependency when a compatible version is available.
+3. If no packages still need the old scope, remove `node_modules/@yuna0x0` from `compilerOptions.typeRoots` in `tsconfig.json` and the corresponding `@yuna0x0` entry from your Rojo project. Keep the `@rbxts` entries.
+4. Run `pnpm exec rbxtsc`, build your Rojo project and commit the updated `package.json` and lockfile with the import changes.
+
+Existing lockfiles keep resolving the old package. Wally and pesde users can keep using `yuna0x0/dollcode`.
 
 ### Without a package manager
 
@@ -185,9 +193,11 @@ The test cases are in `tests/spec.luau` and do not depend on a runtime. `tests/r
 rojo build test.project.json --output test.rbxl
 ```
 
+With Node.js 26 and the pnpm version in `package.json`, run `node tests/roblox-ts/check.mjs` to pack the library, install it in a temporary roblox-ts project, compile the example and check its import against the Rojo build. Pass a local `.tgz` path to test a downloaded package.
+
 ## Publishing
 
-The version number is repeated in `wally.toml`, `pesde.toml` and `package.json`. Change all three before publishing.
+For a shared release, set `wally.toml`, `pesde.toml` and `package.json` to the same new version above all published versions. The npm scope change uses `0.1.2` on npm only. Wally and pesde stay at `0.1.1` until the next shared release.
 
 ### Wally
 
@@ -197,19 +207,7 @@ wally publish
 
 ### npm
 
-Releases go through the `Publish Package to npmjs` workflow (`.github/workflows/npm-publish.yml`) and npm trusted publishing, so no npm token is stored in the repository. The workflow runs the checks from `ci.yml`, then stages the version on npm from the `release` environment, which only accepts `v*` tags. A staged version is not available on the registry until a maintainer approves it with two-factor authentication.
-
-1. Create and push a tag for the version, for example `v0.1.0`.
-2. Run the workflow from that tag, on the Actions page or with `gh workflow run npm-publish.yml --ref v0.1.0`.
-3. Approve the staged version, on npmjs.com under Staged Packages or with `pnpm stage approve`.
-
-The workflow is registered on npm as a trusted publisher of the package that is allowed to stage only:
-
-```sh
-npm trust github @yuna0x0/dollcode-luau --repo yuna0x0/dollcode-luau --file npm-publish.yml --env release --allow-stage-publish
-```
-
-Publishing with provenance requires the repository to be public.
+Follow the [npm release guide](https://github.com/yuna0x0/dollcode-luau/blob/main/docs/npm-release.md) for first-time setup, staging and verification. The `Stage npm release` workflow runs CI and stages the tarball with provenance from the matching version tag. A maintainer reviews the staged files and approves the release on npm with two-factor authentication.
 
 ### pesde
 

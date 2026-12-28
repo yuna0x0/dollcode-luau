@@ -1,11 +1,9 @@
-name: Publish Package to npmjs
+name: Stage npm release
 
 on:
   workflow_dispatch:
-  # release:
-  #   types: [published]
-  # push:
-  #   tags: ["v*"]
+
+concurrency: npm-stage-${{ github.ref }}
 
 jobs:
   check:
@@ -13,8 +11,9 @@ jobs:
     permissions:
       contents: read
 
-  publish:
+  stage:
     needs: check
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     environment: release
     permissions:
@@ -22,21 +21,36 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
           run_install: false
 
       - name: Install Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
 
-      # Authentication uses npm trusted publishing (OIDC), so no token is set.
-      # The version is staged, not released: a maintainer approves it on npm.
-      - name: Stage npm package
-        run: pnpm stage publish --provenance --access public
+      - name: Check the packed package and release tag
+        shell: bash
+        run: |
+          pnpm pack --out "$RUNNER_TEMP/dollcode.tgz" --json |
+            tee "$RUNNER_TEMP/pack.json"
+          jq -e --arg ref "$GITHUB_REF" '
+            .name == "@rbxts/dollcode" and
+            ("refs/tags/v" + .version == $ref) and
+            (.version | test("^[0-9]+[.][0-9]+[.][0-9]+$")) and
+            .manifest.publishConfig.access == "public" and
+            .manifest.main == "src/init.luau" and .manifest.types == "index.d.ts" and
+            ([.files[].path] | sort) == ["LICENSE", "README.md", "index.d.ts", "package.json", "src/init.luau"]
+          ' "$RUNNER_TEMP/pack.json"
+
+      # Configure stage-only OIDC access on npm. Approval requires a maintainer's 2FA.
+      - name: Stage the checked tarball with provenance
+        run: pnpm stage publish "$RUNNER_TEMP/dollcode.tgz" --provenance --access public --tag latest
