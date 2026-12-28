@@ -1,6 +1,6 @@
 {
 	"name": "@rbxts/dollcode",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "Encode and decode dollcode, a base-3 notation for numbers and text written with the glyphs ▖ ▘ ▌",
 	"main": "src/init.luau",
 	"types": "index.d.ts",

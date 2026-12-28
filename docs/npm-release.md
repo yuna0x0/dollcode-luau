@@ -1,6 +1,6 @@
 # Releasing @rbxts/dollcode
 
-The npm move uses a new package name and a new Git tag, `v0.1.2`. The repository stays at `yuna0x0/dollcode-luau`. Wally and both pesde targets stay at `yuna0x0/dollcode` 0.1.1. Skip their publish steps for this release.
+Use one signed tag for npm, Wally and both pesde targets. Stage npm first. After the public npm install passes, publish [Wally and pesde](../README.md#publishing) from the same tag and verify each target before creating the GitHub Release.
 
 Run the commands from the repository root. Use Node.js 26, npm 11.15.0 or newer, the pnpm version in `package.json`, Rokit and the GitHub CLI. Use a maintainer's interactive npm session with 2FA. Keep npm credentials out of GitHub Actions.
 
@@ -14,41 +14,25 @@ Run the commands from the repository root. Use Node.js 26, npm 11.15.0 or newer,
    npm config get registry
    npm org ls rbxts yuna0x0
    npm view @rbxts/dollcode versions dist-tags --json
+   npm stage list @rbxts/dollcode
    ```
 
-   Expect `yuna0x0`, `https://registry.npmjs.org/` and membership in [the roblox-ts organization](https://roblox-ts.com/join-org/). For the first release, a 404 is consistent with an unused name. It does not reserve it. If a package already exists, confirm ownership and check pending stages before continuing. Stop on a conflict or an unexpected access error.
+   Expect `yuna0x0`, `https://registry.npmjs.org/` and membership in [the roblox-ts organization](https://roblox-ts.com/join-org/). Confirm that the new version is absent from the registry and the staging queue. Stop on a conflict or an unexpected access error.
 
-3. Check the archive locally. For the migration, confirm the runtime and declarations match the previous release.
+3. Check the archive locally and review changes to the runtime and declarations since the previous tag.
 
    ```sh
    node tests/roblox-ts/check.mjs
-   git diff v0.1.1 -- src/init.luau index.d.ts
+   git diff "$(git describe --tags --abbrev=0 --match 'v*')" -- src/init.luau index.d.ts
    ```
 
 4. Create and push a signed tag matching `package.json` on the reviewed commit. Verify the remote tag points to that commit. Keep existing tags intact. The workflow is manual, so pushing the tag alone stages nothing.
 
-## Stage the first release manually
-
-For the first version under a new name, use [npm staged publishing](https://docs.npmjs.com/staged-publishing/) from the signed tag. A local stage has no GitHub Actions provenance. Record its stage ID and the archive integrity from `pnpm pack`. For a rehearsal, append `--dry-run` to the last command.
-
-```sh
-work=$(mktemp -d)
-pnpm pack --out "$work/dollcode.tgz" --json
-node tests/roblox-ts/check.mjs "$work/dollcode.tgz"
-npm stage publish "$work/dollcode.tgz" --access public --tag latest
-```
-
-Check `npm access list collaborators @rbxts/dollcode` and the package's team grants on npm. [New organization packages can inherit team write access](https://docs.npmjs.com/about-developers-team/). Resolve unexpected writers or missing permissions with an organization admin.
-
-Continue to [review and approval](#review-and-approval). Keep the first stage pending until review is complete. Rejecting the only stage before the first publication can remove the package and its trust configuration. A `0.0.0-stage` placeholder is not a usable release.
-
-After publication, select **Require two-factor authentication and disallow tokens** in the package settings. The CLI equivalent is `npm access set mfa=publish @rbxts/dollcode`.
-
-## Stage subsequent releases through GitHub Actions
+## Stage through GitHub Actions
 
 [npm trust](https://docs.npmjs.com/cli/v11/commands/npm-trust/) is specific to the package. Register the new publisher when the next release is ready. A new configuration must complete its first successful publish within [npm's two-day validation window](https://docs.npmjs.com/trusted-publishers/).
 
-1. Check `npm trust list @rbxts/dollcode`. If the correct publisher is already active, reuse it. Remove an expired entry by its verified ID before replacing it.
+1. Keep **Require two-factor authentication and disallow tokens** enabled on npm. Check `npm trust list @rbxts/dollcode`. If the correct publisher is already active, reuse it. Remove an expired entry by its verified ID before replacing it.
 2. If needed, register **stage-only** access. Check the repository, workflow filename, environment and allowed actions. Leave direct publishing and dist-tag management disabled.
 
    ```sh
@@ -89,28 +73,6 @@ After publication, select **Require two-factor authentication and disallow token
    node tests/roblox-ts/check.mjs "$live"/*.tgz
    ```
 
-## Retire the old name after verifying the first release
+## Package history
 
-After the public checks pass, link the [migration instructions](https://github.com/yuna0x0/dollcode-luau#npm-roblox-ts) in the GitHub release notes. State that only npm users need to change their dependency and imports. Review any pending stages under the old name.
-
-```sh
-npm stage list @yuna0x0/dollcode-luau
-npm trust list @yuna0x0/dollcode-luau
-```
-
-Revoke the old workflow's trust by its verified `OLD_TRUST_ID` so earlier tags cannot stage another legacy release. Keep the old name and all tarballs available. [Deprecation](https://docs.npmjs.com/deprecating-and-undeprecating-packages-or-package-versions/) adds a package-page notice and install warning. Dependencies and lockfiles still resolve the name they specify.
-
-```sh
-npm trust revoke @yuna0x0/dollcode-luau --id="$OLD_TRUST_ID"
-message="Moved to @rbxts/dollcode. Update your dependency and imports. https://github.com/yuna0x0/dollcode-luau#npm-roblox-ts"
-npm deprecate --dry-run @yuna0x0/dollcode-luau "$message"
-```
-
-Confirm the preview covers only the legacy package, including its `0.0.0-stage` placeholder. Then apply the notice.
-
-```sh
-npm deprecate @yuna0x0/dollcode-luau "$message"
-npm view '@yuna0x0/dollcode-luau@>=0.1.0' version deprecated --json
-```
-
-Check the notice on both `0.1.0` and `0.1.1` and confirm the new package has no warning. Do not unpublish, transfer the old name or ship a forwarding dependency. If the new package proves unusable, clear the warning with `npm deprecate @yuna0x0/dollcode-luau ""`, point users back to [the previous release](https://github.com/yuna0x0/dollcode-luau/tree/v0.1.1) and stage a corrected patch under the new name. Restore the warning after verification.
+The first release under `@rbxts/dollcode`, 0.1.2, was staged with the npm CLI and approved manually. The old package `@yuna0x0/dollcode-luau` is deprecated and remains available for existing lockfiles. Keep its trusted publisher disabled. See the [migration instructions](../README.md#npm-roblox-ts).

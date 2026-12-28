@@ -40,7 +40,7 @@ Add the package to `wally.toml` and run `wally install`:
 
 ```toml
 [dependencies]
-dollcode = "yuna0x0/dollcode@0.1.1"
+dollcode = "yuna0x0/dollcode@0.1.3"
 ```
 
 ```lua
@@ -195,7 +195,7 @@ With Node.js 26 and the pnpm version in `package.json`, run `node tests/roblox-t
 
 ## Publishing
 
-For a shared release, set `wally.toml`, `pesde.toml` and `package.json` to the same new version above all published versions. The npm scope change uses `0.1.2` on npm only. Wally and pesde stay at `0.1.1` until the next shared release.
+Use the same version for npm, Wally and both pesde targets. Update `package.json`, `wally.toml`, `pesde.toml`, the Wally installation example and the changelog before tagging the release.
 
 ### Wally
 
@@ -205,11 +205,12 @@ wally publish
 
 ### npm
 
-Follow the [npm release guide](https://github.com/yuna0x0/dollcode-luau/blob/main/docs/npm-release.md) for staging and verification. For the first release under a new name, stage the archive from the signed tag with the npm CLI. For subsequent releases, configure stage-only trust and run `Stage npm release` from the version tag to include GitHub Actions provenance. In both cases, a maintainer reviews the staged files and approves the release on npm with two-factor authentication.
+Run `Stage npm release` from the signed version tag. GitHub Actions uses npm trusted publishing to stage the archive with provenance. A maintainer reviews the staged files and approves the release on npm with two-factor authentication. See the [npm release guide](https://github.com/yuna0x0/dollcode-luau/blob/main/docs/npm-release.md) for setup and verification.
 
 ### pesde
 
 ```sh
+pesde install
 pesde publish
 ```
 
