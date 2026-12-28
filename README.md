@@ -66,13 +66,11 @@ In a Roblox project the module is in `roblox_packages`, at the place your sync t
 
 ### npm (roblox-ts)
 
-Use `@rbxts/dollcode` starting with `0.1.2`. If npm has no matching release yet, keep using the [0.1.1 installation instructions](https://github.com/yuna0x0/dollcode-luau/blob/v0.1.1/README.md#npm-roblox-ts). The version range below excludes npm's `0.0.0-stage` placeholder.
-
 ```sh
-pnpm add '@rbxts/dollcode@^0.1.2'
+pnpm add @rbxts/dollcode
 ```
 
-The package includes type declarations and uses the standard roblox-ts `@rbxts` mappings in TypeScript and Rojo.
+[`@rbxts/dollcode`](https://www.npmjs.com/package/@rbxts/dollcode) includes type declarations and uses the standard roblox-ts `@rbxts` mappings in TypeScript and Rojo.
 
 ```ts
 import dollcode from "@rbxts/dollcode";
