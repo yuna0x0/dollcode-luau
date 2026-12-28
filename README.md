@@ -207,7 +207,7 @@ wally publish
 
 ### npm
 
-Follow the [npm release guide](https://github.com/yuna0x0/dollcode-luau/blob/main/docs/npm-release.md) for first-time setup, staging and verification. The `Stage npm release` workflow runs CI and stages the tarball with provenance from the matching version tag. A maintainer reviews the staged files and approves the release on npm with two-factor authentication.
+Follow the [npm release guide](https://github.com/yuna0x0/dollcode-luau/blob/main/docs/npm-release.md) for staging and verification. For the first release under a new name, stage the archive from the signed tag with the npm CLI. For subsequent releases, configure stage-only trust and run `Stage npm release` from the version tag to include GitHub Actions provenance. In both cases, a maintainer reviews the staged files and approves the release on npm with two-factor authentication.
 
 ### pesde
 
